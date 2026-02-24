@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MaisonConnect – Calcul Gain</title>
+<title>MaisonConnect – Calcul Gain Correct</title>
 <style>
 body{font-family:Arial,sans-serif; margin:20px; background:#f5f5f5; color:#111;}
 h1,h2{color:#00796b;}
@@ -25,131 +25,42 @@ input[type=number]{width:50px;}
 <div class="card">
 <h2>Pack Essentiel</h2>
 <div class="option">
-<label>Volets (max 2) :</label>
-<input type="number" id="e_volet" min="1" max="2" value="1">
+<label>Volets inclus : 1</label>
 </div>
 <div class="option">
-<label>Temps installation (h) :</label>
-<input type="number" id="e_temps" min="1" max="4" value="1">
+<label>Volets supplémentaires (max 1) :</label>
+<input type="number" id="e_volet_sup" min="0" max="1" value="0">
+</div>
+<div class="option">
+<label>Temps base (h) :</label>
+<input type="number" id="e_temps_base" value="1" min="1">
 </div>
 <div class="total" id="e_total">Total :</div>
 <button onclick="calcEssentiel()">Calculer</button>
 </div>
 
-<!-- Pack S -->
-<div class="card">
-<h2>Pack S</h2>
-<div class="option">
-<label>Volets :</label>
-<input type="number" id="s_volet" min="2" max="2" value="2">
-</div>
-<div class="option">
-<label>Lumières :</label>
-<input type="number" id="s_lumiere" min="0" max="1" value="1">
-</div>
-<div class="option">
-<label>Temps installation (h) :</label>
-<input type="number" id="s_temps" min="1" max="5" value="3">
-</div>
-<div class="total" id="s_total">Total :</div>
-<button onclick="calcS()">Calculer</button>
-</div>
-
-<!-- Pack M -->
-<div class="card">
-<h2>Pack M</h2>
-<div class="option">
-<label>Volets :</label>
-<input type="number" id="m_volet" min="4" max="4" value="4">
-</div>
-<div class="option">
-<label>Lumières :</label>
-<input type="number" id="m_lumiere" min="0" max="1" value="1">
-</div>
-<div class="option">
-<label>Temps installation (h) :</label>
-<input type="number" id="m_temps" min="1" max="8" value="6">
-</div>
-<div class="total" id="m_total">Total :</div>
-<button onclick="calcM()">Calculer</button>
-</div>
-
-<!-- Pack L -->
-<div class="card">
-<h2>Pack L</h2>
-<div class="option">
-<label>Volets :</label>
-<input type="number" id="l_volet" min="6" max="6" value="6">
-</div>
-<div class="option">
-<label>Lumières :</label>
-<input type="number" id="l_lumiere" min="0" max="2" value="2">
-</div>
-<div class="option">
-<label>Temps installation (h) :</label>
-<input type="number" id="l_temps" min="1" max="16" value="12">
-</div>
-<div class="total" id="l_total">Total :</div>
-<button onclick="calcL()">Calculer</button>
-</div>
-
 <script>
-// Prix achat
-const prixVolet = 10;
-const prixLumiere = 5;
+// Prix
+const prixModuleClient = 89; // 1 volet base
+const prixModuleSupClient = 70; // prix vente par module supplémentaire
+const prixAchatModule = 10;
+const tempsParModuleSup = 0.5; // h
 
-// Prix client fixes
-const packPrix = {
-  essentiel: 89,
-  s: 229,
-  m: 389,
-  l: 569
-};
-
-// Fonctions calcul
 function calcEssentiel(){
-  let v = parseInt(document.getElementById('e_volet').value);
-  let t = parseInt(document.getElementById('e_temps').value);
-  let client = packPrix.essentiel;
-  let cout = v*prixVolet;
-  let gain = client - cout;
-  let gainH = (gain/t).toFixed(2);
-  document.getElementById('e_total').innerText = `Prix client: ${client} €, Coût: ${cout} €, Gain: ${gain} €, Gain/h: ${gainH} €/h`;
-}
-
-function calcS(){
-  let v = parseInt(document.getElementById('s_volet').value);
-  let l = parseInt(document.getElementById('s_lumiere').value);
-  let t = parseInt(document.getElementById('s_temps').value);
-  let client = packPrix.s;
-  let cout = v*prixVolet + l*prixLumiere;
-  let gain = client - cout;
-  let gainH = (gain/t).toFixed(2);
-  document.getElementById('s_total').innerText = `Prix client: ${client} €, Coût: ${cout} €, Gain: ${gain} €, Gain/h: ${gainH} €/h`;
-}
-
-function calcM(){
-  let v = parseInt(document.getElementById('m_volet').value);
-  let l = parseInt(document.getElementById('m_lumiere').value);
-  let t = parseInt(document.getElementById('m_temps').value);
-  let client = packPrix.m;
-  let cout = v*prixVolet + l*prixLumiere;
-  let gain = client - cout;
-  let gainH = (gain/t).toFixed(2);
-  document.getElementById('m_total').innerText = `Prix client: ${client} €, Coût: ${cout} €, Gain: ${gain} €, Gain/h: ${gainH} €/h`;
-}
-
-function calcL(){
-  let v = parseInt(document.getElementById('l_volet').value);
-  let l = parseInt(document.getElementById('l_lumiere').value);
-  let t = parseInt(document.getElementById('l_temps').value);
-  let client = packPrix.l;
-  let cout = v*prixVolet + l*prixLumiere;
-  let gain = client - cout;
-  let gainH = (gain/t).toFixed(2);
-  document.getElementById('l_total').innerText = `Prix client: ${client} €, Coût: ${cout} €, Gain: ${gain} €, Gain/h: ${gainH} €/h`;
+  let sup = parseInt(document.getElementById('e_volet_sup').value);
+  let tempsBase = parseFloat(document.getElementById('e_temps_base').value);
+  
+  let prixClient = prixModuleClient + sup*prixModuleSupClient;
+  let cout = (1 + sup) * prixAchatModule;
+  let gain = prixClient - cout;
+  let tempsTotal = tempsBase + sup*tempsParModuleSup;
+  let gainH = (gain / tempsTotal).toFixed(2);
+  
+  document.getElementById('e_total').innerText = 
+    `Prix client: ${prixClient} €, Coût: ${cout} €, Gain: ${gain} €, Temps total: ${tempsTotal} h, Gain/h: ${gainH} €/h`;
 }
 </script>
 
+</div>
 </body>
 </html>
